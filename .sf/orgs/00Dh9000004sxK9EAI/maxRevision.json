@@ -1,0 +1,36 @@
+{
+    "fileVersion": 0,
+    "serverMaxRevisionCounter": 7,
+    "sourceMembers": {
+        "CustomObject__SKU__c": {
+            "memberType": "CustomObject",
+            "serverRevisionCounter": 1,
+            "lastRetrievedFromServer": 1,
+            "isNameObsolete": false
+        },
+        "CustomObject__Services__c": {
+            "memberType": "CustomObject",
+            "serverRevisionCounter": 2,
+            "lastRetrievedFromServer": 2,
+            "isNameObsolete": false
+        },
+        "ListView__Services__c.All": {
+            "memberType": "ListView",
+            "serverRevisionCounter": 3,
+            "lastRetrievedFromServer": 3,
+            "isNameObsolete": false
+        },
+        "CustomTab__Services__c": {
+            "memberType": "CustomTab",
+            "serverRevisionCounter": 4,
+            "lastRetrievedFromServer": 4,
+            "isNameObsolete": false
+        },
+        "PermissionSet__Sales_Manager": {
+            "memberType": "PermissionSet",
+            "serverRevisionCounter": 7,
+            "lastRetrievedFromServer": 7,
+            "isNameObsolete": false
+        }
+    }
+}

@@ -1,70 +1,43 @@
-<h1 align="center">Trailhead Permission Sets for Unlocked Packages Project</h1>
-This project contains the sample custom objects and custom tab for the Trailhead project 'Packaging Permission Sets with Salesforce DX'. The objective of this training is to show the trailblazer how to create and package a custom permission set using Salesforce DX CLI and working with Unlocked Packages.
+# Salesforce Unlocked Packages and Permission Sets
 
-===========================
-#### Contents:
-- [Tools](#tools) 
-- [Resources](#resources)
+## Project Summary
 
-===========================
-#### Tools
-|  Tool:       |  Version:  |
-| ------------ | ---------- |
-| **SFDX-CLI** | [![npm](https://img.shields.io/npm/v/sfdx-cli.svg?label=SFDX-CLI&logo=Salesforce&style=Popout)](https://developer.salesforce.com/tools/sfdxcli)  |
+This repository contains a Salesforce DX project built to demonstrate the complete development and release lifecycle of a Second-Generation Unlocked Package (salesApps). It packages custom object metadata, a custom tab, a list view, and a permission set (Sales_Manager) using the Salesforce CLI (sf) and a scratch org workflow.
 
-===========================
-## The Project Overview
+## Package Details
 
-### Set Up the Salesforce DX Project
-Our first goal is to set up a developer project which we'll use to modify our application. It starts by cloning the repository. Use the command ...
-```
-git clone https://github.com/developerforce/PermSetUnlockedPackage
-```
-… or ...
-```
-git clone git@github.com:developerforce/PermSetUnlockedPackage
-```
-… to clone the repository. Then, open the directory.
-```
-cd PermSetUnlockedPackage
-```
-### Authorize Dev Hub in your Trailhead Playground
-Log into your Dev Hub org.
-```
-sfdx force:auth:web:login -d -a DevHub
-```
-Proceed to log in with your dev hub credentials.
+| Property | Value |
+| :--- | :--- |
+| *Package Name / Alias* | salesApps |
+| *Package Type* | Unlocked (No Namespace) |
+| *Package Version* | 1.0.0-1 (Version 1.0) |
+| *Package ID* | 0Hoaj0000007nIXCAY |
+| *Source API Version* | 61.0 |
+| *Default Path* | force-app |
 
-If you already have an authorized Dev Hub, set it as the default:
-```
-sfdx force:config:set defaultdevhubusername=<username|alias>
-```
-### Create a scratch org
-```
-sfdx force:org:create -s -f config/project-scratch-def.json
-```
-### Push the source to your scratch org
-```
-sfdx force:source:push
-```
-### Open the scratch org and make some changes.
-```
-sfdx force:org:open
-```
-### Pull the changes
-```
-sfdx force:org:pull
-```
-### Create a new Package Version
-```
-sfdx force:package:version:create -p packageName -d force-app -k test1234 --wait 10 -v DevHub
-```
+## Included Components
 
-After installing the package into a scratch org and testing it out, next you release the package!
-```
-sfdx force:package:version:promote -p packageName@1.0.0-1 -v DevHub
-```
+- *Custom Objects:* Services__c and SKU__c, stored under force-app/main/default/objects/.
+- *Custom Tab & List View:* Tab configuration and All list view for Services__c.
+- *Permission Set:* Sales_Manager (force-app/main/default/permissionsets/Sales_Manager.permissionset-meta.xml), granting:
+  - Available and Visible tab settings for Services__c.
+  - View All Records and View All Fields object permissions on both Services__c and SKU__c.
+- *Configuration Files:*
+  - sfdx-project.json — Defines package directories, versioning, and package aliases.
+  - config/project-scratch-def.json — Scratch org definition file used for isolated development and testing.
 
-===========================
-### Resources
-For details on using sfdx-simple, please review the [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev).
+## Prerequisites
+
+- Visual Studio Code with the Salesforce Extension Pack
+- Salesforce CLI (sf)
+- Git
+- A Salesforce Dev Hub org with Unlocked Packages and Second-Generation Managed Packages enabled
+
+## Workflow & CLI Reference
+
+1. **Authorize Dev Hub**
+   ```powershell
+   sf org login web --set-default-dev-hub --alias DevHub
+   ```
+   ## Verification
+   Open setup > Installed Packages in the target org and confirm salesApps (Version 1.0) is listed.

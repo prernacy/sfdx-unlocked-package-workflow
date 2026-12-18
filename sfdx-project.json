@@ -2,10 +2,17 @@
   "packageDirectories": [
     {
       "path": "force-app",
-      "default": true
+      "default": true,
+      "package": "salesApps",
+      "versionName": "Version 1.0",
+      "versionNumber": "1.0.0.NEXT"
     }
   ],
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
-  "sourceApiVersion": "47.0"
+  "sourceApiVersion": "61.0",
+  "packageAliases": {
+    "salesApps": "0Hoaj0000007nIXCAY",
+    "salesApps@1.0.0-1": "04taj000000w3f3AAA"
+  }
 }
